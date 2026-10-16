@@ -62,6 +62,21 @@ impl<T: Clone> SingleWriteMultiRead<T> {
         Ok(())
     }
 
+    /// Replaces whatever value was written with `terminal` and drops the previous value now.
+    ///
+    /// Used once the owner of the written value is done with it: anyone still holding this
+    /// instance (a late reader, or a cache that has not yet reclaimed a removed entry) then
+    /// observes `terminal` and no longer keeps the previous value, and everything it owns, alive.
+    pub(crate) fn retire(&self, terminal: T) {
+        drop(self.tx.send_replace(Some(terminal)));
+    }
+
+    /// Subscribes to every value written or retired into this instance.
+    #[cfg(test)]
+    pub(crate) fn subscribe(&self) -> watch::Receiver<Option<T>> {
+        self.rx.clone()
+    }
+
     /// Reads the current value, if any, not waiting for it to be set by a writer.
     #[cfg(feature = "grpc")]
     pub(crate) fn read_now(&self) -> Option<T> {

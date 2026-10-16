@@ -174,6 +174,14 @@ impl Worker {
                     send_metrics_via_channel(metrics_tx, plan, d_ctx, task_data_metrics);
                 }
             }
+            // Invalidation only removes the cache key: the cache may keep the removed entry
+            // alive until it reclaims it, and with it the executed plan and the memory
+            // reservations it still owns. Retiring the entry drops the task data now, and late
+            // readers holding the entry get an error instead of a plan.
+            drop(task_data);
+            entry.retire(Err(Arc::new(exec_datafusion_err!(
+                "task {key:?} has ended"
+            ))));
             task_data_entries.invalidate(&key).await
         });
 
@@ -221,4 +229,61 @@ fn send_metrics_via_channel(
         pre_order_plan_metrics,
         task_metrics: task_data_metrics.to_metrics_set(),
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::TaskKey;
+    use crate::common::MaybeEncoded;
+    use datafusion::arrow::datatypes::Schema;
+    use datafusion::physical_plan::empty::EmptyExec;
+    use std::time::Duration;
+    use url::Url;
+    use uuid::Uuid;
+
+    /// Coordinator EOF must leave no task data in the task's cache entry, even when something
+    /// still holds that entry after its key is invalidated, as the cache itself may.
+    #[tokio::test]
+    async fn coordinator_eof_drops_the_task_plan_from_a_retained_entry() -> Result<()> {
+        let worker = Worker::default();
+        let plan: Arc<dyn ExecutionPlan> = Arc::new(EmptyExec::new(Arc::new(Schema::empty())));
+        let plan_alive = Arc::downgrade(&plan);
+        let key = TaskKey {
+            query_id: Uuid::new_v4(),
+            stage_id: 0,
+            task_number: 0,
+        };
+        let (end, ended) = oneshot::channel::<()>();
+        let c2w = futures::stream::once(ended)
+            .filter_map(async |_| None)
+            .boxed();
+        let request = SetPlanRequest {
+            task_key: key,
+            task_count: 1,
+            plan: MaybeEncoded::Decoded(plan),
+            work_unit_feed_declarations: vec![],
+            target_worker_url: Url::parse("http://localhost:0").unwrap(),
+            query_start_time_ns: 0,
+        };
+        let _w2c = worker
+            .coordinator_channel(HeaderMap::new(), request, c2w)
+            .await?;
+        let retained = worker.task_data_entries.get(&key).await.unwrap();
+        let mut value = retained.subscribe();
+
+        drop(end);
+        tokio::time::timeout(
+            Duration::from_secs(10),
+            value.wait_for(|v| matches!(v, Some(Err(_)))),
+        )
+        .await
+        .expect("the ended task's entry was never retired")
+        .unwrap();
+        drop(value);
+
+        assert!(plan_alive.upgrade().is_none());
+        drop(retained);
+        Ok(())
+    }
 }
