@@ -202,19 +202,19 @@ pub async fn register_plan_on_worker(
     plan: Arc<dyn ExecutionPlan>,
     task_key: TaskKey,
 ) {
-    let swmr_task_data = worker
-        .task_data_entries
-        .get_with(task_key, async { Default::default() })
-        .await;
     let (metrics_tx, _metrics_rx) = tokio::sync::oneshot::channel();
-    swmr_task_data
-        .write(Ok(TaskData {
-            task_ctx,
-            base_plan: plan,
-            final_plan: Default::default(),
-            metrics_tx: Arc::new(std::sync::Mutex::new(Some(metrics_tx))),
-            task_data_metrics: Arc::new(TaskDataMetrics::new(0)),
-            close_state: Default::default(),
-        }))
-        .expect("failed to write to task data");
+    worker
+        .register_task(
+            task_key,
+            Ok(TaskData {
+                task_ctx,
+                base_plan: plan,
+                final_plan: Default::default(),
+                metrics_tx: Arc::new(std::sync::Mutex::new(Some(metrics_tx))),
+                task_data_metrics: Arc::new(TaskDataMetrics::new(0)),
+                close_state: Default::default(),
+            }),
+        )
+        .await
+        .expect("failed to register task data");
 }

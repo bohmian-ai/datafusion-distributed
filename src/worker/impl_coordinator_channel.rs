@@ -30,11 +30,6 @@ impl Worker {
     ) -> Result<BoxStream<'static, Result<WorkerToCoordinatorMsg>>> {
         let key = request.task_key;
 
-        let entry = self
-            .task_data_entries
-            .get_with(key, async { Default::default() })
-            .await;
-
         let mut remote_work_unit_feed_registry = RemoteWorkUnitFeedRegistry::default();
         for decl in request.work_unit_feed_declarations {
             remote_work_unit_feed_registry.add(decl.id, decl.partitions);
@@ -103,9 +98,7 @@ impl Worker {
 
         let task_data_result = task_data().await.map_err(Arc::new);
 
-        entry
-            .write(task_data_result.clone())
-            .map_err(|e| exec_datafusion_err!("{e}"))?;
+        let entry = self.register_task(key, task_data_result.clone()).await?;
 
         let task_data = task_data_result.map_err(DataFusionError::Shared)?;
 
