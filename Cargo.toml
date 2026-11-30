@@ -6,8 +6,8 @@ members = [
 ]
 
 [workspace.dependencies]
-datafusion = { version = "55", default-features = false }
-datafusion-proto = { version = "55", default-features = false }
+datafusion = { version = "56", default-features = false }
+datafusion-proto = { version = "56", default-features = false }
 
 [package]
 name = "datafusion-distributed"
@@ -109,6 +109,3 @@ test-case = "3.3.1"
 disallowed_types = "deny"
 disallowed-methods = "deny"
 
-[patch.crates-io]
-datafusion = { git = "https://github.com/bohmian-ai/datafusion", rev = "202c5e101c8edac0f391d22fb0b29993fc19dcce" }
-datafusion-proto = { git = "https://github.com/bohmian-ai/datafusion", rev = "202c5e101c8edac0f391d22fb0b29993fc19dcce" }
