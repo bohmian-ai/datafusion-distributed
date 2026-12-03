@@ -110,61 +110,61 @@ disallowed_types = "deny"
 disallowed-methods = "deny"
 
 [patch.crates-io]
-arrow = { path = "../arrow-rs/arrow" }
-arrow-arith = { path = "../arrow-rs/arrow-arith" }
-arrow-array = { path = "../arrow-rs/arrow-array" }
-arrow-avro = { path = "../arrow-rs/arrow-avro" }
-arrow-buffer = { path = "../arrow-rs/arrow-buffer" }
-arrow-cast = { path = "../arrow-rs/arrow-cast" }
-arrow-cmp = { path = "../arrow-rs/arrow-cmp" }
-arrow-csv = { path = "../arrow-rs/arrow-csv" }
-arrow-data = { path = "../arrow-rs/arrow-data" }
-arrow-flight = { path = "../arrow-rs/arrow-flight" }
-arrow-ipc = { path = "../arrow-rs/arrow-ipc" }
-arrow-json = { path = "../arrow-rs/arrow-json" }
-arrow-ord = { path = "../arrow-rs/arrow-ord" }
-arrow-row = { path = "../arrow-rs/arrow-row" }
-arrow-schema = { path = "../arrow-rs/arrow-schema" }
-arrow-select = { path = "../arrow-rs/arrow-select" }
-arrow-string = { path = "../arrow-rs/arrow-string" }
-bohmian-parquet-variant = { path = "../arrow-rs/parquet-variant" }
-bohmian-parquet-variant-compute = { path = "../arrow-rs/parquet-variant-compute" }
-bohmian-parquet-variant-json = { path = "../arrow-rs/parquet-variant-json" }
-datafusion = { path = "../datafusion/datafusion/core" }
-datafusion-catalog = { path = "../datafusion/datafusion/catalog" }
-datafusion-catalog-listing = { path = "../datafusion/datafusion/catalog-listing" }
-datafusion-cli = { path = "../datafusion/datafusion-cli" }
-datafusion-common = { path = "../datafusion/datafusion/common" }
-datafusion-common-runtime = { path = "../datafusion/datafusion/common-runtime" }
-datafusion-datasource = { path = "../datafusion/datafusion/datasource" }
-datafusion-datasource-arrow = { path = "../datafusion/datafusion/datasource-arrow" }
-datafusion-datasource-avro = { path = "../datafusion/datafusion/datasource-avro" }
-datafusion-datasource-csv = { path = "../datafusion/datafusion/datasource-csv" }
-datafusion-datasource-json = { path = "../datafusion/datafusion/datasource-json" }
-datafusion-datasource-parquet = { path = "../datafusion/datafusion/datasource-parquet" }
-datafusion-doc = { path = "../datafusion/datafusion/doc" }
-datafusion-execution = { path = "../datafusion/datafusion/execution" }
-datafusion-expr = { path = "../datafusion/datafusion/expr" }
-datafusion-expr-common = { path = "../datafusion/datafusion/expr-common" }
-datafusion-functions = { path = "../datafusion/datafusion/functions" }
-datafusion-functions-aggregate = { path = "../datafusion/datafusion/functions-aggregate" }
-datafusion-functions-aggregate-common = { path = "../datafusion/datafusion/functions-aggregate-common" }
-datafusion-functions-nested = { path = "../datafusion/datafusion/functions-nested" }
-datafusion-functions-table = { path = "../datafusion/datafusion/functions-table" }
-datafusion-functions-window = { path = "../datafusion/datafusion/functions-window" }
-datafusion-functions-window-common = { path = "../datafusion/datafusion/functions-window-common" }
-datafusion-macros = { path = "../datafusion/datafusion/macros" }
-datafusion-optimizer = { path = "../datafusion/datafusion/optimizer" }
-datafusion-physical-expr = { path = "../datafusion/datafusion/physical-expr" }
-datafusion-physical-expr-adapter = { path = "../datafusion/datafusion/physical-expr-adapter" }
-datafusion-physical-expr-common = { path = "../datafusion/datafusion/physical-expr-common" }
-datafusion-physical-optimizer = { path = "../datafusion/datafusion/physical-optimizer" }
-datafusion-physical-plan = { path = "../datafusion/datafusion/physical-plan" }
-datafusion-proto = { path = "../datafusion/datafusion/proto" }
-datafusion-proto-common = { path = "../datafusion/datafusion/proto-common" }
-datafusion-proto-models = { path = "../datafusion/datafusion/proto-models" }
-datafusion-pruning = { path = "../datafusion/datafusion/pruning" }
-datafusion-session = { path = "../datafusion/datafusion/session" }
-datafusion-spark = { path = "../datafusion/datafusion/spark" }
-datafusion-sql = { path = "../datafusion/datafusion/sql" }
-parquet = { path = "../arrow-rs/parquet" }
+arrow = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-arith = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-array = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-avro = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-buffer = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-cast = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-cmp = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-csv = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-data = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-flight = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-ipc = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-json = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-ord = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-row = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-schema = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-select = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+arrow-string = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+bohmian-parquet-variant = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+bohmian-parquet-variant-compute = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+bohmian-parquet-variant-json = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
+datafusion = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-catalog = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-catalog-listing = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-cli = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-common = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-common-runtime = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-datasource = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-datasource-arrow = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-datasource-avro = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-datasource-csv = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-datasource-json = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-datasource-parquet = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-doc = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-execution = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-expr = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-expr-common = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-functions = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-functions-aggregate = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-functions-aggregate-common = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-functions-nested = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-functions-table = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-functions-window = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-functions-window-common = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-macros = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-optimizer = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-physical-expr = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-physical-expr-adapter = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-physical-expr-common = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-physical-optimizer = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-physical-plan = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-proto = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-proto-common = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-proto-models = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-pruning = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-session = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-spark = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+datafusion-sql = { git = "https://github.com/bohmian-ai/datafusion", rev = "5880add09f383888495b88aa3ba920da36b65823" }
+parquet = { git = "https://github.com/bohmian-ai/arrow-rs", rev = "9924758fdc4d94e7bf12d4de99f01d623a28fcba" }
